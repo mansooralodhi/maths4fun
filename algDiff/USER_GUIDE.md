@@ -16,41 +16,41 @@ an AD result.
 
 The examples use
 
-\[
+$$
 f(x,y)=x^2y+\sin(y).
-\]
+$$
 
 By hand, the partial derivatives are
 
-\[
+$$
 \frac{\partial f}{\partial x}=2xy,
 \qquad
 \frac{\partial f}{\partial y}=x^2+\cos(y).
-\]
+$$
 
-At \((x,y)=(2,3)\), the function value is \(12+\sin(3)\), and its gradient is
-\((12,\ 4+\cos(3))\). Keeping one function and one point across the examples
+At $(x,y)=(2,3)$, the function value is $12+\sin(3)$, and its gradient is
+$(12,\ 4+\cos(3))$. Keeping one function and one point across the examples
 makes the different AD strategies easier to compare.
 
 ## 1. Forward mode: carry a tangent
 
 A dual number stores a pair:
 
-\[
+$$
 \text{Dual}(a,\dot a)
-\]
+$$
 
-where \(a\) is the ordinary value (the **primal**) and \(\dot a\) is its
+where $a$ is the ordinary value (the **primal**) and $\dot a$ is its
 derivative in a chosen direction (the **tangent**).
 
 For multiplication, the product rule is applied to the pair:
 
-\[
+$$
 (a,\dot a)(b,\dot b)=(ab,\ \dot a b+a\dot b).
-\]
+$$
 
-To find \(\partial f/\partial x\), seed \(x\) with tangent 1 and \(y\) with
-tangent 0. To find \(\partial f/\partial y\), reverse those seeds. The
+To find $\partial f/\partial x$, seed $x$ with tangent 1 and $y$ with
+tangent 0. To find $\partial f/\partial y$, reverse those seeds. The
 implementation is in [`dualNumber.py`](./operatorOverloading/tangent_mode/dualNumber.py);
 `sin` and `cos` propagate their derivatives in [`ops.py`](./operatorOverloading/tangent_mode/ops.py).
 
@@ -61,15 +61,15 @@ python -m algDiff.operatorOverloading.tangent_mode.main
 ```
 
 The output compares the AD gradient to the hand-derived one and then checks
-\(\partial f/\partial x\) using a finite difference.
+$\partial f/\partial x$ using a finite difference.
 
 ### Reading the seed vectors
 
 For input values `[x, y]`:
 
-- `[1, 0]` asks for \(\partial f/\partial x\).
-- `[0, 1]` asks for \(\partial f/\partial y\).
-- `[1, 1]` asks for the directional derivative in direction \((1,1)\), which
+- `[1, 0]` asks for $\partial f/\partial x$.
+- `[0, 1]` asks for $\partial f/\partial y$.
+- `[1, 1]` asks for the directional derivative in direction $(1,1)$, which
   equals the sum of the two partial derivatives here.
 
 `gradient_vector` runs a separate seeded forward pass for each input.
@@ -82,13 +82,13 @@ general-purpose derivative operator.
 The helper in [`verify_grad.py`](./operatorOverloading/verify_grad.py)
 computes a forward-difference approximation:
 
-\[
+$$
 \frac{f(\mathbf{x}+h\mathbf{v})-f(\mathbf{x})}{h},
-\]
+$$
 
-where \(\mathbf{v}\) is the 0/1 seed vector. A single 1 checks one partial
+where $\mathbf{v}$ is the 0/1 seed vector. A single 1 checks one partial
 derivative; multiple ones check a combined direction. Because this is a
-numerical approximation, the result depends on the step size \(h\) and may
+numerical approximation, the result depends on the step size $h$ and may
 show truncation or floating-point error.
 
 ## 3. Reverse mode: record, then propagate backward
@@ -103,7 +103,7 @@ Run the graph example:
 python -m algDiff.operatorOverloading.adjoint_mode.learning_example
 ```
 
-This example uses the same \(f(x,y)\) and point as the forward-mode example.
+This example uses the same $f(x,y)$ and point as the forward-mode example.
 Reverse mode is especially useful when a function has many inputs but one
 scalar output, as in a loss function. The implementation uses NumPy and
 currently supports a subset of graph operations; see the [user manual](./USER_MANUAL.md)

@@ -23,7 +23,7 @@ From the repository root, run the scalar forward-mode example:
 python -m algDiff.operatorOverloading.tangent_mode.main
 ```
 
-It evaluates \(f(x,y)=x^2y+\sin(y)\) at \((2,3)\), displays the forward-mode
+It evaluates $f(x,y)=x^2y+\sin(y)$ at $(2,3)$, displays the forward-mode
 gradient, compares it with the analytical gradient, and checks one partial
 derivative using a finite difference.
 

@@ -14,13 +14,13 @@ conceptual background. Then use the scripts below to see each idea in action.
   centered finite-difference estimate. It also defines the iteration and
   result data structures.
 - [`secant_tangent.py`](./secant_tangent.py) — Plots secant lines for
-  \(f(x)=x^3\) at several step sizes alongside the exact tangent, showing how
+  $f(x)=x^3$ at several step sizes alongside the exact tangent, showing how
   the secant slope approaches the derivative.
 - [`errorAnalysis.py`](./errorAnalysis.py) — Compares forward and centered
-  derivative errors for \(\sin(x)\), then illustrates how a high-frequency
+  derivative errors for $\sin(x)$, then illustrates how a high-frequency
   measurement-noise model is amplified as the step shrinks.
 - [`nonsmoothExample.py`](./nonsmoothExample.py) — Evaluates the three
-  difference methods at the corner of \(f(x)=|x|\), where no derivative
+  difference methods at the corner of $f(x)=|x|$, where no derivative
   exists, and plots the function. The different values are one-sided slopes
   and a symmetric average—not a failure of the formulas.
 - [`newtonComparison.py`](./newtonComparison.py) — Compares Newton iteration
