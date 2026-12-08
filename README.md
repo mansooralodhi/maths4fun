@@ -22,3 +22,7 @@ Study the fundamental concepts in mathematics (optimzation, differentiation) by 
        
 </details>
 
+For an interactive, teaching-oriented implementation of Newton's method with
+iteration history, convergence plots, failure cases, and minimization,
+see [newtonMethod](./newtonMethod/README.md).
+
